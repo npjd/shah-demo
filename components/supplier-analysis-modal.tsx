@@ -138,19 +138,16 @@ const sourcesUsed = [
   {
     name: "Kennametal Partner Portal API",
     type: "Supplier Inventory",
-    icon: "api",
     detail: "EDI 846 real-time inventory feed. Last sync: 9:47 AM today.",
   },
   {
     name: "MSC Industrial Direct API",
     type: "Supplier Inventory",
-    icon: "api",
     detail: "REST API v2 — product availability endpoint. Response time: 340ms.",
   },
   {
     name: "Grainger Canada Catalog API",
     type: "Supplier Inventory",
-    icon: "api",
     detail: "Product availability API. Response time: 520ms.",
   },
 ];
@@ -193,25 +190,26 @@ export default function SupplierAnalysisModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-2xl shadow-2xl w-[900px] max-h-[90vh] overflow-hidden flex flex-col animate-fade-in">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="relative bg-card-bg rounded-xl shadow-2xl w-[880px] max-h-[88vh] overflow-hidden flex flex-col animate-fade-in border border-border">
+        {/* Modal Header */}
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-surface/50">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-blue-100 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-blue-600" />
+            <div className="w-8 h-8 rounded bg-accent/10 flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-accent" />
             </div>
             <div>
-              <h2 className="font-semibold text-foreground">
+              <h2 className="font-bold text-foreground text-[14px]">
                 AI Supplier Analysis
               </h2>
-              <p className="text-xs text-muted">
+              <p className="text-[11px] text-muted">
                 {item.description} — Qty {item.qty}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded hover:bg-surface flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4 text-muted" />
           </button>
@@ -219,14 +217,14 @@ export default function SupplierAnalysisModal({
 
         <div className="flex-1 overflow-y-auto">
           {/* AI Reasoning Stream */}
-          <div className="px-6 py-4 border-b border-border">
-            <h3 className="text-xs font-medium uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+          <div className="px-5 py-4 border-b border-border">
+            <h3 className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted mb-2.5 flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3" />
               AI Reasoning
             </h3>
             <div
               ref={reasoningRef}
-              className="bg-slate-50 rounded-lg border border-slate-200 p-4 max-h-48 overflow-y-auto font-mono text-[13px] leading-relaxed space-y-1.5"
+              className="bg-foreground/[0.03] rounded-lg border border-border p-3.5 max-h-44 overflow-y-auto font-mono text-[12px] leading-relaxed space-y-1"
             >
               {reasoningSteps.slice(0, visibleSteps).map((step, i) => {
                 const isLatest = i === visibleSteps - 1 && visibleSteps < reasoningSteps.length;
@@ -236,13 +234,13 @@ export default function SupplierAnalysisModal({
                     key={i}
                     className={`animate-fade-in flex gap-2 ${
                       isRecommendation
-                        ? "text-emerald-700 font-medium"
+                        ? "text-success font-semibold"
                         : isLatest
                         ? "text-foreground"
                         : "text-muted"
                     }`}
                   >
-                    <span className="text-muted/50 select-none shrink-0 w-4 text-right">
+                    <span className="text-muted/40 select-none shrink-0 w-4 text-right tabular-nums">
                       {i + 1}.
                     </span>
                     <span>{step}</span>
@@ -250,52 +248,52 @@ export default function SupplierAnalysisModal({
                 );
               })}
               {visibleSteps < reasoningSteps.length && (
-                <div className="flex items-center gap-2 text-blue-500">
+                <div className="flex items-center gap-2 text-accent">
                   <span className="w-4" />
-                  <span className="inline-block w-1.5 h-4 bg-blue-500 animate-pulse rounded-sm" />
+                  <span className="inline-block w-1.5 h-4 bg-accent animate-pulse rounded-sm" />
                 </div>
               )}
             </div>
           </div>
 
-          {/* Supplier Comparison Chart */}
+          {/* Supplier Comparison Table */}
           {visibleSteps >= 5 && (
-            <div className="px-6 py-4 border-b border-border animate-fade-in">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
-                <BarChart3 className="w-3.5 h-3.5" />
+            <div className="px-5 py-4 border-b border-border animate-fade-in">
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted mb-2.5 flex items-center gap-1.5">
+                <BarChart3 className="w-3 h-3" />
                 Supplier Comparison
               </h3>
-              <div className="border border-border rounded-xl overflow-hidden">
-                <table className="w-full text-sm">
+              <div className="border border-border rounded-lg overflow-hidden">
+                <table className="w-full text-[12px]">
                   <thead>
-                    <tr className="bg-gray-50">
-                      <th className="px-4 py-2.5 text-left text-[11px] uppercase tracking-wider text-muted font-medium">
+                    <tr className="bg-surface">
+                      <th className="px-3 py-2 text-left text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         Supplier
                       </th>
-                      <th className="px-4 py-2.5 text-center text-[11px] uppercase tracking-wider text-muted font-medium">
+                      <th className="px-3 py-2 text-center text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         <div className="flex items-center justify-center gap-1">
-                          <DollarSign className="w-3 h-3" /> Unit Price
+                          <DollarSign className="w-3 h-3" /> Price
                         </div>
                       </th>
-                      <th className="px-4 py-2.5 text-center text-[11px] uppercase tracking-wider text-muted font-medium">
+                      <th className="px-3 py-2 text-center text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         <div className="flex items-center justify-center gap-1">
                           <Truck className="w-3 h-3" /> Lead Time
                         </div>
                       </th>
-                      <th className="px-4 py-2.5 text-center text-[11px] uppercase tracking-wider text-muted font-medium">
+                      <th className="px-3 py-2 text-center text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         Stock
                       </th>
-                      <th className="px-4 py-2.5 text-center text-[11px] uppercase tracking-wider text-muted font-medium">
+                      <th className="px-3 py-2 text-center text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         <div className="flex items-center justify-center gap-1">
                           <TrendingUp className="w-3 h-3" /> Fill Rate
                         </div>
                       </th>
-                      <th className="px-4 py-2.5 text-center text-[11px] uppercase tracking-wider text-muted font-medium">
+                      <th className="px-3 py-2 text-center text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         <div className="flex items-center justify-center gap-1">
                           <Shield className="w-3 h-3" /> On-Time
                         </div>
                       </th>
-                      <th className="px-4 py-2.5 text-center text-[11px] uppercase tracking-wider text-muted font-medium">
+                      <th className="px-3 py-2 text-center text-[10px] uppercase tracking-[0.1em] text-muted font-semibold">
                         Total Cost
                       </th>
                     </tr>
@@ -312,31 +310,31 @@ export default function SupplierAnalysisModal({
                         <tr
                           key={s.name}
                           className={`border-t border-border ${
-                            isRec ? "bg-emerald-50/60" : ""
+                            isRec ? "bg-success-light/40" : ""
                           }`}
                         >
-                          <td className="px-4 py-3">
-                            <div className="flex items-center gap-2">
-                              <span className="font-medium text-foreground">
+                          <td className="px-3 py-2.5">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-semibold text-foreground">
                                 {s.name}
                               </span>
                               {s.isPreferred && (
-                                <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-200 text-muted font-medium">
+                                <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-surface text-muted border border-border">
                                   Current
                                 </span>
                               )}
                               {isRec && (
-                                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800 font-medium">
+                                <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-success-light text-success border border-emerald-200">
                                   Recommended
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-center">
+                          <td className="px-3 py-2.5 text-center">
                             <span
-                              className={`font-medium ${
+                              className={`font-semibold tabular-nums ${
                                 inStock && s.unitPrice === bestPrice
-                                  ? "text-emerald-600"
+                                  ? "text-success"
                                   : !inStock
                                   ? "text-muted line-through"
                                   : "text-foreground"
@@ -345,85 +343,85 @@ export default function SupplierAnalysisModal({
                               ${s.unitPrice.toFixed(2)}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-center">
+                          <td className="px-3 py-2.5 text-center">
                             <span
-                              className={`text-xs ${
+                              className={`text-[11px] ${
                                 inStock && s.leadTimeDays === bestLead
-                                  ? "text-emerald-600 font-medium"
+                                  ? "text-success font-semibold"
                                   : !inStock
-                                  ? "text-red-500"
+                                  ? "text-danger"
                                   : "text-foreground"
                               }`}
                             >
                               {s.leadTime}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-center">
+                          <td className="px-3 py-2.5 text-center">
                             {inStock ? (
-                              <div className="flex items-center justify-center gap-1 text-emerald-600">
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span className="text-xs font-medium">
-                                  {s.stockQty} units
+                              <div className="flex items-center justify-center gap-1 text-success">
+                                <CheckCircle2 className="w-3 h-3" />
+                                <span className="text-[11px] font-semibold tabular-nums">
+                                  {s.stockQty}
                                 </span>
                               </div>
                             ) : (
-                              <div className="flex items-center justify-center gap-1 text-red-500">
-                                <XCircle className="w-3.5 h-3.5" />
-                                <span className="text-xs font-medium">
-                                  Out of Stock
+                              <div className="flex items-center justify-center gap-1 text-danger">
+                                <XCircle className="w-3 h-3" />
+                                <span className="text-[11px] font-bold">
+                                  None
                                 </span>
                               </div>
                             )}
                           </td>
-                          <td className="px-4 py-3 text-center">
+                          <td className="px-3 py-2.5 text-center">
                             <div className="flex items-center justify-center gap-1.5">
-                              <div className="w-14 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="w-12 h-1.5 bg-border rounded-full overflow-hidden">
                                 <div
                                   className={`h-full rounded-full ${
                                     s.fillRate === bestFill
-                                      ? "bg-emerald-500"
+                                      ? "bg-success"
                                       : s.fillRate >= 90
-                                      ? "bg-blue-500"
-                                      : "bg-amber-500"
+                                      ? "bg-accent"
+                                      : "bg-muted"
                                   }`}
                                   style={{ width: `${s.fillRate}%` }}
                                 />
                               </div>
-                              <span className="text-xs text-muted">
+                              <span className="text-[11px] text-muted tabular-nums">
                                 {s.fillRate}%
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-center">
+                          <td className="px-3 py-2.5 text-center">
                             <div className="flex items-center justify-center gap-1.5">
-                              <div className="w-14 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="w-12 h-1.5 bg-border rounded-full overflow-hidden">
                                 <div
                                   className={`h-full rounded-full ${
                                     s.onTimeDelivery >= 93
-                                      ? "bg-emerald-500"
+                                      ? "bg-success"
                                       : s.onTimeDelivery >= 88
-                                      ? "bg-blue-500"
-                                      : "bg-amber-500"
+                                      ? "bg-accent"
+                                      : "bg-muted"
                                   }`}
                                   style={{ width: `${s.onTimeDelivery}%` }}
                                 />
                               </div>
-                              <span className="text-xs text-muted">
+                              <span className="text-[11px] text-muted tabular-nums">
                                 {s.onTimeDelivery}%
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-center">
+                          <td className="px-3 py-2.5 text-center">
                             {totalCost ? (
                               <span
-                                className={`font-semibold ${
-                                  isRec ? "text-emerald-700" : "text-foreground"
+                                className={`font-bold tabular-nums ${
+                                  isRec ? "text-success" : "text-foreground"
                                 }`}
                               >
                                 ${totalCost.toFixed(2)}
                               </span>
                             ) : (
-                              <span className="text-xs text-muted">N/A</span>
+                              <span className="text-[11px] text-muted">N/A</span>
                             )}
                           </td>
                         </tr>
@@ -433,11 +431,11 @@ export default function SupplierAnalysisModal({
                 </table>
               </div>
 
-              {/* Cost delta callout */}
-              <div className="mt-3 flex items-center gap-3 px-4 py-2.5 bg-blue-50 border border-blue-100 rounded-lg">
-                <DollarSign className="w-4 h-4 text-blue-600 shrink-0" />
-                <p className="text-xs text-blue-800">
-                  <strong>Cost impact:</strong> Rerouting to {recommended.name}{" "}
+              {/* Cost Impact Callout */}
+              <div className="mt-2.5 flex items-center gap-2.5 px-3.5 py-2.5 bg-accent-light/50 border border-accent/20 rounded-lg">
+                <DollarSign className="w-4 h-4 text-accent shrink-0" />
+                <p className="text-[11px] text-foreground">
+                  <strong className="text-accent">Cost impact:</strong> Rerouting to {recommended.name}{" "}
                   adds ${((recommended.unitPrice - item.unitPrice) * item.qty + recommended.shippingCost).toFixed(2)}{" "}
                   to this order but eliminates the risk of a production line
                   stockout at Apex Manufacturing, which historically costs
@@ -449,30 +447,30 @@ export default function SupplierAnalysisModal({
 
           {/* Sources */}
           {analysisComplete && (
-            <div className="px-6 py-4 animate-fade-in">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
-                <ExternalLink className="w-3.5 h-3.5" />
+            <div className="px-5 py-4 animate-fade-in">
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted mb-2.5 flex items-center gap-1.5">
+                <ExternalLink className="w-3 h-3" />
                 Sources
               </h3>
-              <div className="grid grid-cols-1 gap-2">
+              <div className="space-y-1.5">
                 {sourcesUsed.map((src) => (
                   <div
                     key={src.name}
-                    className="flex items-start gap-3 px-3 py-2.5 bg-gray-50 rounded-lg border border-gray-100"
+                    className="flex items-start gap-2.5 px-3 py-2 bg-surface/60 rounded border border-border"
                   >
-                    <div className="w-7 h-7 rounded-md flex items-center justify-center shrink-0 mt-0.5 bg-violet-100 text-violet-600">
-                      <ExternalLink className="w-3.5 h-3.5" />
+                    <div className="w-6 h-6 rounded flex items-center justify-center shrink-0 mt-0.5 bg-violet-100 text-violet-600">
+                      <ExternalLink className="w-3 h-3" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-medium text-foreground">
+                        <p className="text-[12px] font-semibold text-foreground">
                           {src.name}
                         </p>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-200 text-muted font-medium">
+                        <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-surface text-muted border border-border">
                           {src.type}
                         </span>
                       </div>
-                      <p className="text-xs text-muted mt-0.5 font-mono">
+                      <p className="text-[11px] text-muted mt-0.5 font-mono">
                         {src.detail}
                       </p>
                     </div>
@@ -483,11 +481,11 @@ export default function SupplierAnalysisModal({
           )}
         </div>
 
-        {/* Footer with action */}
-        <div className="px-6 py-4 border-t border-border bg-gray-50 flex items-center justify-between">
+        {/* Footer Actions */}
+        <div className="px-5 py-3.5 border-t border-border bg-surface/50 flex items-center justify-between">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-muted hover:text-foreground transition-colors"
+            className="px-3 py-2 text-[12px] text-muted hover:text-foreground font-medium transition-colors"
           >
             Cancel
           </button>
@@ -497,9 +495,9 @@ export default function SupplierAnalysisModal({
               onClose();
             }}
             disabled={!analysisComplete}
-            className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium text-sm transition-colors flex items-center gap-2"
+            className="px-4 py-2 rounded bg-success hover:bg-emerald-800 disabled:bg-border disabled:text-muted disabled:cursor-not-allowed text-white font-bold text-[12px] transition-colors flex items-center gap-2"
           >
-            <ArrowRightLeft className="w-4 h-4" />
+            <ArrowRightLeft className="w-3.5 h-3.5" />
             Confirm Reroute to {recommended.name}
           </button>
         </div>

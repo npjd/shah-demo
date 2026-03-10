@@ -14,33 +14,33 @@ import type { Alert, AlertSeverity } from "@/lib/types";
 function SeverityIcon({ severity }: { severity: AlertSeverity }) {
   switch (severity) {
     case "critical":
-      return <AlertOctagon className="w-5 h-5 text-red-500" />;
+      return <AlertOctagon className="w-4.5 h-4.5 text-danger" />;
     case "warning":
-      return <AlertTriangle className="w-5 h-5 text-amber-500" />;
+      return <AlertTriangle className="w-4.5 h-4.5 text-amber-600" />;
     case "info":
-      return <AlertTriangle className="w-5 h-5 text-blue-500" />;
+      return <AlertTriangle className="w-4.5 h-4.5 text-accent" />;
   }
 }
 
 function severityBorder(severity: AlertSeverity) {
   switch (severity) {
     case "critical":
-      return "border-l-red-500";
+      return "border-l-danger";
     case "warning":
       return "border-l-amber-500";
     case "info":
-      return "border-l-blue-500";
+      return "border-l-accent";
   }
 }
 
 function severityBg(severity: AlertSeverity) {
   switch (severity) {
     case "critical":
-      return "bg-red-50/50";
+      return "bg-danger-light/30";
     case "warning":
-      return "bg-amber-50/30";
+      return "bg-warning-light/40";
     case "info":
-      return "bg-white";
+      return "bg-card-bg";
   }
 }
 
@@ -79,31 +79,31 @@ function Alert1Chart() {
   const maxVal = Math.max(...consumptionByEmployee.map((e) => e.value));
   return (
     <div>
-      <h4 className="text-xs font-medium text-muted uppercase tracking-wider mb-3">
+      <h4 className="text-[10px] font-bold text-muted uppercase tracking-[0.12em] mb-3">
         Weekly Cutting Insert Pulls — By Employee
       </h4>
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {consumptionByEmployee.map((emp) => {
           const isAnomaly = emp.id === "047";
           return (
-            <div key={emp.id} className="flex items-center gap-3">
-              <span className="text-xs text-muted w-20 shrink-0 font-mono">
+            <div key={emp.id} className="flex items-center gap-2.5">
+              <span className="text-[10px] text-muted w-16 shrink-0 font-mono tabular-nums">
                 #{emp.id}
               </span>
-              <span className="text-xs text-foreground w-20 shrink-0 truncate">
+              <span className="text-[11px] text-foreground w-16 shrink-0 truncate font-medium">
                 {emp.name}
               </span>
-              <div className="flex-1 h-6 bg-gray-100 rounded overflow-hidden relative">
+              <div className="flex-1 h-5 bg-surface rounded overflow-hidden relative">
                 <div
                   className={`h-full rounded transition-all duration-700 ${
-                    isAnomaly ? "bg-red-500" : "bg-blue-400"
+                    isAnomaly ? "bg-danger" : "bg-foreground/20"
                   }`}
                   style={{ width: `${(emp.value / maxVal) * 100}%` }}
                 />
               </div>
               <span
-                className={`text-xs font-semibold w-8 text-right ${
-                  isAnomaly ? "text-red-600" : "text-foreground"
+                className={`text-[11px] font-bold w-6 text-right tabular-nums ${
+                  isAnomaly ? "text-danger" : "text-foreground"
                 }`}
               >
                 {emp.value}
@@ -112,13 +112,13 @@ function Alert1Chart() {
           );
         })}
       </div>
-      <div className="mt-3 flex items-center gap-4 text-[11px] text-muted">
+      <div className="mt-3 flex items-center gap-4 text-[10px] text-muted">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-blue-400" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-foreground/20" />
           Normal range (4-8/week)
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-red-500" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-danger" />
           Anomaly (467% above avg)
         </div>
       </div>
@@ -130,41 +130,41 @@ function Alert2Chart() {
   const maxInserts = Math.max(...monthlyConsumption.map((m) => m.inserts));
   return (
     <div>
-      <h4 className="text-xs font-medium text-muted uppercase tracking-wider mb-3">
+      <h4 className="text-[10px] font-bold text-muted uppercase tracking-[0.12em] mb-3">
         Monthly Consumption — CNC Inserts & Coolant
       </h4>
-      <div className="flex items-end gap-2 h-40">
+      <div className="flex items-end gap-2 h-36">
         {monthlyConsumption.map((m) => {
           const isCurrent = m.month === "Mar";
           return (
             <div key={m.month} className="flex-1 flex flex-col items-center gap-1">
-              <span className={`text-[11px] font-semibold ${isCurrent ? "text-amber-600" : "text-foreground"}`}>
+              <span className={`text-[10px] font-bold tabular-nums ${isCurrent ? "text-amber-600" : "text-foreground"}`}>
                 {m.inserts}
               </span>
               <div className="w-full flex flex-col gap-0.5">
                 <div
                   className={`w-full rounded-t transition-all duration-500 ${
-                    isCurrent ? "bg-amber-500" : "bg-blue-400"
+                    isCurrent ? "bg-amber-500" : "bg-foreground/20"
                   }`}
-                  style={{ height: `${(m.inserts / maxInserts) * 110}px` }}
+                  style={{ height: `${(m.inserts / maxInserts) * 100}px` }}
                 />
                 <div
                   className={`w-full rounded-b transition-all duration-500 ${
-                    isCurrent ? "bg-amber-300" : "bg-blue-200"
+                    isCurrent ? "bg-amber-300" : "bg-foreground/10"
                   }`}
                   style={{ height: `${(m.coolant / 10) * 20}px` }}
                 />
               </div>
-              <span className={`text-[11px] ${isCurrent ? "font-semibold text-amber-600" : "text-muted"}`}>
+              <span className={`text-[10px] font-medium ${isCurrent ? "font-bold text-amber-600" : "text-muted"}`}>
                 {m.month}
               </span>
             </div>
           );
         })}
       </div>
-      <div className="mt-3 flex items-center gap-4 text-[11px] text-muted">
+      <div className="mt-3 flex items-center gap-4 text-[10px] text-muted">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-blue-400" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-foreground/20" />
           Inserts (historical)
         </div>
         <div className="flex items-center gap-1.5">
@@ -172,7 +172,7 @@ function Alert2Chart() {
           Inserts (current — +40%)
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-blue-200" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-foreground/10" />
           Coolant (pails)
         </div>
       </div>
@@ -193,40 +193,40 @@ function Alert3Chart() {
 
   return (
     <div>
-      <h4 className="text-xs font-medium text-muted uppercase tracking-wider mb-3">
+      <h4 className="text-[10px] font-bold text-muted uppercase tracking-[0.12em] mb-3">
         Projected Stock Depletion — Kennametal KCMX 060204
       </h4>
       <div className="relative">
-        <svg viewBox="0 0 100 100" className="w-full h-44" preserveAspectRatio="none">
+        <svg viewBox="0 0 100 100" className="w-full h-40" preserveAspectRatio="none">
           <defs>
             <linearGradient id="depletionGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ef4444" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#ef4444" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#b91c1c" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#b91c1c" stopOpacity="0.02" />
             </linearGradient>
           </defs>
           <path d={areaD} fill="url(#depletionGrad)" />
-          <path d={pathD} fill="none" stroke="#ef4444" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+          <path d={pathD} fill="none" stroke="#b91c1c" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           {points.map((p, i) => (
-            <circle key={i} cx={p.x} cy={p.y} r="1.5" fill="#ef4444" vectorEffect="non-scaling-stroke" />
+            <circle key={i} cx={p.x} cy={p.y} r="1.5" fill="#b91c1c" vectorEffect="non-scaling-stroke" />
           ))}
           {/* Supplier ETA marker */}
-          <line x1={87.5} y1={0} x2={87.5} y2={100} stroke="#3b82f6" strokeWidth="1" strokeDasharray="3,3" vectorEffect="non-scaling-stroke" />
+          <line x1={87.5} y1={0} x2={87.5} y2={100} stroke="#b45309" strokeWidth="1" strokeDasharray="3,3" vectorEffect="non-scaling-stroke" />
         </svg>
         <div className="flex justify-between mt-1">
           {stockDepletion.map((d) => (
-            <span key={d.day} className="text-[10px] text-muted">
+            <span key={d.day} className="text-[9px] text-muted font-medium">
               {d.day}
             </span>
           ))}
         </div>
       </div>
-      <div className="mt-3 flex items-center gap-4 text-[11px] text-muted">
+      <div className="mt-3 flex items-center gap-4 text-[10px] text-muted">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-red-500" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-danger" />
           Projected stock level
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-6 h-0 border-t-2 border-dashed border-blue-500" />
+          <span className="w-6 h-0 border-t-2 border-dashed border-accent" />
           Supplier restock ETA (Day 8)
         </div>
       </div>
@@ -252,15 +252,15 @@ export default function AlertsPage() {
   };
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground">Alerts</h1>
-        <p className="text-muted text-sm mt-1">
-          AI-detected anomalies and risk flags
+    <div className="p-6 max-w-[1200px]">
+      <div className="mb-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted mb-1">
+          Monitoring
         </p>
+        <h1 className="text-xl font-bold text-foreground">Alerts</h1>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {alerts.map((alert) => {
           const isExpanded = expandedId === alert.id;
           const ChartComponent = chartMap[alert.id];
@@ -268,62 +268,62 @@ export default function AlertsPage() {
           return (
             <div
               key={alert.id}
-              className={`bg-card-bg border border-border rounded-xl overflow-hidden border-l-4 ${severityBorder(
+              className={`bg-card-bg border border-border rounded-lg overflow-hidden border-l-[3px] ${severityBorder(
                 alert.severity
               )} ${severityBg(alert.severity)} transition-all`}
             >
               <button
                 onClick={() => setExpandedId(isExpanded ? null : alert.id)}
-                className="w-full text-left px-5 py-4"
+                className="w-full text-left px-4 py-3.5"
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-2.5">
                   <div className="mt-0.5 shrink-0">
                     <SeverityIcon severity={alert.severity} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-semibold text-sm text-foreground">
+                      <h3 className="font-bold text-[13px] text-foreground">
                         {alert.title}
                       </h3>
                       {!alert.acknowledged && (
-                        <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse-dot" />
+                        <span className="w-2 h-2 rounded-full bg-danger animate-pulse-dot" />
                       )}
                     </div>
-                    <p className="text-xs text-muted mt-0.5">
-                      {alert.account} &middot; {alert.timestamp}
+                    <p className="text-[10px] text-muted mt-0.5 font-medium">
+                      {alert.account} &middot; <span className="tabular-nums">{alert.timestamp}</span>
                     </p>
-                    <p className="text-sm text-foreground/80 mt-2 leading-relaxed">
+                    <p className="text-[12px] text-foreground/75 mt-1.5 leading-relaxed">
                       {alert.description}
                     </p>
                   </div>
-                  <div className="shrink-0 flex items-center gap-3">
+                  <div className="shrink-0 flex items-center gap-2.5">
                     {!alert.acknowledged && (
                       <button
                         onClick={(e) => handleAcknowledge(alert.id, e)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border hover:bg-gray-50 text-xs font-medium text-muted hover:text-foreground transition-colors"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-border hover:bg-surface text-[11px] font-semibold text-muted hover:text-foreground transition-colors"
                       >
-                        <Check className="w-3.5 h-3.5" />
-                        Acknowledge
+                        <Check className="w-3 h-3" />
+                        Ack
                       </button>
                     )}
                     {alert.acknowledged && (
-                      <span className="text-[11px] text-muted flex items-center gap-1">
+                      <span className="text-[10px] text-muted flex items-center gap-1 font-medium">
                         <Check className="w-3 h-3" />
-                        Acknowledged
+                        Done
                       </span>
                     )}
                     {isExpanded ? (
-                      <ChevronDown className="w-4 h-4 text-muted" />
+                      <ChevronDown className="w-3.5 h-3.5 text-muted" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 text-muted" />
+                      <ChevronRight className="w-3.5 h-3.5 text-muted" />
                     )}
                   </div>
                 </div>
               </button>
 
               {isExpanded && ChartComponent && (
-                <div className="px-5 pb-5 pt-1 border-t border-border animate-fade-in">
-                  <div className="bg-white rounded-lg border border-border p-5">
+                <div className="px-4 pb-4 pt-1 border-t border-border animate-fade-in">
+                  <div className="bg-card-bg rounded-lg border border-border p-4">
                     <ChartComponent />
                   </div>
                 </div>

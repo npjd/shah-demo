@@ -19,29 +19,31 @@ export default function InboxPage() {
 
   return (
     <div className="h-screen flex flex-col">
-      <div className="px-8 py-5 border-b border-border bg-card-bg">
+      {/* Header */}
+      <div className="px-6 py-4 border-b border-border bg-card-bg">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Inbox</h1>
-            <p className="text-muted text-sm mt-1">
-              Inbound purchase orders and quote requests
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted mb-0.5">
+              Inbound
             </p>
+            <h1 className="text-xl font-bold text-foreground">Inbox</h1>
           </div>
-          <div className="flex items-center gap-2 px-3 py-2 bg-background rounded-lg border border-border w-64">
-            <Search className="w-4 h-4 text-muted" />
+          <div className="flex items-center gap-2 px-3 py-2 bg-background rounded border border-border w-60 focus-within:border-accent/40 transition-colors">
+            <Search className="w-3.5 h-3.5 text-muted" />
             <input
               type="text"
               placeholder="Search emails..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-transparent text-sm outline-none flex-1 text-foreground placeholder:text-muted"
+              className="bg-transparent text-[13px] outline-none flex-1 text-foreground placeholder:text-muted/60"
             />
           </div>
         </div>
       </div>
 
+      {/* Content */}
       <div className="flex flex-1 overflow-hidden">
-        <div className="w-[380px] border-r border-border overflow-y-auto bg-card-bg shrink-0">
+        <div className="w-[360px] border-r border-border overflow-y-auto bg-card-bg shrink-0">
           <EmailList
             emails={filtered}
             selectedId={selectedEmail?.id ?? null}
@@ -54,8 +56,8 @@ export default function InboxPage() {
             <EmailViewer key={selectedEmail.id} email={selectedEmail} />
           ) : (
             <div className="flex flex-col items-center justify-center h-full text-muted">
-              <Inbox className="w-12 h-12 mb-3 opacity-30" />
-              <p className="text-sm">Select an email to view</p>
+              <Inbox className="w-10 h-10 mb-2 opacity-20" />
+              <p className="text-[13px]">Select an email to view</p>
             </div>
           )}
         </div>

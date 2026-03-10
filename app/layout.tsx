@@ -29,7 +29,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
       >
         <Sidebar />
-        <main className="ml-60 min-h-screen bg-background">{children}</main>
+        <main className="ml-56 min-h-screen bg-background">{children}</main>
       </body>
     </html>
   );

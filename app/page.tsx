@@ -14,83 +14,100 @@ export default function DashboardPage() {
   const maxCount = Math.max(...dashboardStats.ordersThisWeek.map((d) => d.count));
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
-        <p className="text-muted text-sm mt-1">
-          Overview of your inventory operations
+    <div className="p-6 max-w-[1200px]">
+      {/* Header */}
+      <div className="mb-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted mb-1">
+          Overview
         </p>
+        <h1 className="text-xl font-bold text-foreground">Dashboard</h1>
       </div>
 
-      <div className="grid grid-cols-4 gap-5 mb-8">
+      {/* KPI Cards */}
+      <div className="grid grid-cols-4 gap-3 mb-6 stagger-children">
         <StatCard
           title="Orders Today"
           value={dashboardStats.ordersToday}
-          icon={<ClipboardList className="w-5 h-5" />}
+          icon={<ClipboardList className="w-4 h-4" />}
           trend={{ value: "12% vs last week", positive: true }}
         />
         <StatCard
           title="Flagged Alerts"
           value={dashboardStats.flaggedAlerts}
-          icon={<AlertTriangle className="w-5 h-5" />}
+          icon={<AlertTriangle className="w-4 h-4" />}
           subtitle="Requires attention"
         />
         <StatCard
           title="Accounts at Risk"
           value={dashboardStats.accountsAtRisk}
-          icon={<ShieldAlert className="w-5 h-5" />}
-          subtitle="Projected stockout < 7 days"
+          icon={<ShieldAlert className="w-4 h-4" />}
+          subtitle="Stockout < 7 days"
         />
         <StatCard
           title="Avg. Processing"
           value={dashboardStats.avgProcessingTime}
-          icon={<Zap className="w-5 h-5" />}
+          icon={<Zap className="w-4 h-4" />}
           subtitle={`vs. ${dashboardStats.manualProcessingTime} manual`}
           trend={{ value: "97% faster", positive: true }}
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-5">
-        <div className="col-span-2 bg-card-bg rounded-xl border border-border p-5">
+      {/* Charts Row */}
+      <div className="grid grid-cols-5 gap-3">
+        {/* Order Volume Chart */}
+        <div className="col-span-3 bg-card-bg rounded-lg border border-border p-5">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-semibold text-foreground text-sm">
-              Order Volume — This Week
-            </h2>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
+                Order Volume
+              </p>
+              <p className="text-[13px] font-semibold text-foreground mt-0.5">This Week</p>
+            </div>
             <TrendingUp className="w-4 h-4 text-muted" />
           </div>
-          <div className="flex items-end gap-3 h-44">
-            {dashboardStats.ordersThisWeek.map((d) => (
-              <div key={d.day} className="flex-1 flex flex-col items-center gap-2">
-                <span className="text-xs font-medium text-foreground">
-                  {d.count}
-                </span>
-                <div
-                  className="w-full rounded-t-md bg-blue-500 transition-all duration-500"
-                  style={{ height: `${(d.count / maxCount) * 140}px` }}
-                />
-                <span className="text-[11px] text-muted">{d.day}</span>
-              </div>
-            ))}
+          <div className="flex items-end gap-2.5 h-40">
+            {dashboardStats.ordersThisWeek.map((d) => {
+              const height = (d.count / maxCount) * 130;
+              const isMax = d.count === maxCount;
+              return (
+                <div key={d.day} className="flex-1 flex flex-col items-center gap-1.5">
+                  <span className={`text-[11px] font-bold tabular-nums ${isMax ? "text-accent" : "text-foreground"}`}>
+                    {d.count}
+                  </span>
+                  <div
+                    className={`w-full rounded-sm transition-all duration-500 ${
+                      isMax ? "bg-accent" : "bg-foreground/15"
+                    }`}
+                    style={{ height: `${height}px` }}
+                  />
+                  <span className="text-[10px] font-medium text-muted uppercase">{d.day}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <div className="bg-card-bg rounded-xl border border-border p-5">
-          <h2 className="font-semibold text-foreground text-sm mb-4">
-            Top Accounts
-          </h2>
-          <div className="space-y-3.5">
+        {/* Top Accounts */}
+        <div className="col-span-2 bg-card-bg rounded-lg border border-border p-5">
+          <div className="mb-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
+              Top Accounts
+            </p>
+            <p className="text-[13px] font-semibold text-foreground mt-0.5">By Spend</p>
+          </div>
+          <div className="space-y-3">
             {dashboardStats.topAccounts.map((acct, i) => (
               <div key={acct.name} className="flex items-center gap-3">
-                <span className="text-xs font-bold text-muted w-4">{i + 1}</span>
+                <span className="text-[11px] font-bold text-muted/50 tabular-nums w-3">{i + 1}</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">
+                  <p className="text-[13px] font-medium text-foreground truncate">
                     {acct.name}
                   </p>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-[10px] text-muted tabular-nums">
                     {acct.orders} orders
                   </p>
                 </div>
-                <span className="text-sm font-semibold text-foreground">
+                <span className="text-[13px] font-bold text-foreground tabular-nums">
                   ${acct.spend.toLocaleString()}
                 </span>
               </div>

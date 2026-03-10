@@ -16,29 +16,29 @@ export default function StatCard({
   trend,
 }: StatCardProps) {
   return (
-    <div className="bg-card-bg rounded-xl border border-border p-5 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-muted text-xs font-medium uppercase tracking-wider">
-            {title}
-          </p>
-          <p className="text-2xl font-bold text-foreground mt-1.5">{value}</p>
-          {subtitle && (
-            <p className="text-muted text-xs mt-1">{subtitle}</p>
-          )}
-          {trend && (
-            <p
-              className={`text-xs font-medium mt-1.5 ${
-                trend.positive ? "text-emerald-600" : "text-red-500"
-              }`}
-            >
-              {trend.positive ? "↑" : "↓"} {trend.value}
-            </p>
-          )}
-        </div>
-        <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+    <div className="bg-card-bg rounded-lg border border-border p-4 hover:border-accent/30 transition-colors group">
+      <div className="flex items-start justify-between mb-3">
+        <p className="text-muted text-[10px] font-semibold uppercase tracking-[0.1em]">
+          {title}
+        </p>
+        <div className="w-8 h-8 rounded bg-surface flex items-center justify-center text-muted group-hover:text-accent group-hover:bg-accent-light transition-colors">
           {icon}
         </div>
+      </div>
+      <p className="text-3xl font-bold text-foreground tabular-nums tracking-tight">{value}</p>
+      <div className="mt-1.5 flex items-center gap-2">
+        {subtitle && (
+          <p className="text-muted text-[11px]">{subtitle}</p>
+        )}
+        {trend && (
+          <p
+            className={`text-[11px] font-semibold ${
+              trend.positive ? "text-success" : "text-danger"
+            }`}
+          >
+            {trend.positive ? "+" : ""}{trend.value}
+          </p>
+        )}
       </div>
     </div>
   );
